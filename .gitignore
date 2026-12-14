@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+.vercel/
+.firebase/
+*.log
+# Los respaldos tienen datos personales: no los subas al repositorio.
+Respaldo*.json
+respaldo*.json

@@ -1,0 +1,48 @@
+rules_version = '2';
+
+// Reglas de seguridad de Mantenimiento de autos.
+// - Administradores: un documento en la colección "admins" cuyo ID es su email (en minúsculas).
+// - Usuarios habilitados: un documento en "usuarios" cuyo ID es su email.
+// - Caja chica, documentación y configuración: solo administradores.
+// - Vehículos, historial, insumos y contactos: administradores y usuarios habilitados.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null && request.auth.token.email != null;
+    }
+    function email() {
+      return request.auth.token.email.lower();
+    }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(email()));
+    }
+    function isMember() {
+      return signedIn() && (isAdmin() || exists(/databases/$(database)/documents/usuarios/$(email())));
+    }
+
+    match /admins/{mail} {
+      allow read: if signedIn() && (mail == email() || isAdmin());
+      allow write: if isAdmin();
+    }
+    match /usuarios/{mail} {
+      allow read: if signedIn() && (mail == email() || isAdmin());
+      allow write: if isAdmin();
+    }
+
+    match /caja/{id} {
+      allow read, write: if isAdmin();
+    }
+    match /documentos/{id} {
+      allow read, write: if isAdmin();
+    }
+    match /config/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    match /{coleccion}/{id} {
+      allow read, write: if isMember()
+        && coleccion in ['vehiculos', 'historial', 'insumos', 'contactos'];
+    }
+  }
+}
