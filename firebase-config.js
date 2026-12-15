@@ -1,11 +1,10 @@
-/* Datos de tu proyecto de Firebase.
-   Los copiás de: Firebase console → ⚙ Configuración del proyecto → General → Tus apps → App web (</>) → "Configuración del SDK" → opción "Config".
+/* Datos del proyecto de Firebase "mantenimiento-de-autos-9df1f".
    Estos valores NO son secretos: identifican el proyecto. La seguridad la dan las reglas de firestore.rules. */
 window.FIREBASE_CONFIG = {
-  apiKey: "PEGAR_AQUI_API_KEY",
-  authDomain: "TU_PROYECTO.firebaseapp.com",
-  projectId: "TU_PROYECTO",
-  storageBucket: "TU_PROYECTO.appspot.com",
-  messagingSenderId: "000000000000",
-  appId: "1:000000000000:web:0000000000000000"
+  apiKey: "AIzaSyD0flDkt9JjhQUSEOKqUpCMpewXsaKenZQ",
+  authDomain: "mantenimiento-de-autos-9df1f.firebaseapp.com",
+  projectId: "mantenimiento-de-autos-9df1f",
+  storageBucket: "mantenimiento-de-autos-9df1f.firebasestorage.app",
+  messagingSenderId: "635796376773",
+  appId: "1:635796376773:web:42bd00cd427e99c44774ac"
 };
